@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galería interactiva de productos tecnológicos. Actividad 03 de Frontend.">
+  <title>TechCatalog | Galería interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell nav">
+      <a class="brand" href="./" aria-label="TechCatalog, inicio"><span class="brand-icon" aria-hidden="true">T.</span> TechCatalog<span class="brand-dot">.</span></a>
+      <nav class="navlinks" aria-label="Navegación"><a href="#catalog-title">Catálogo</a><a href="#filtros">Filtros</a></nav><span class="course"><span></span> FRONTEND / 03</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> TECNOLOGÍA PARA TU DÍA A DÍA</p>
+        <h1>Tu mundo.<br>Mejor <em>conectado.</em></h1>
+        <p>Descubre tecnología para trabajar, crear y disfrutar. Encuentra lo que necesitas con filtros que se adaptan a ti.</p>
+        <a class="hero-cta" href="#catalog-title">Explorar catálogo <span aria-hidden="true">↗</span></a>
+        <div class="hero-meta"><span>09 productos</span><span>03 categorías</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+        <span class="hero-index">TECH / 003</span>
+        <svg class="hero-headset" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="band" x1="75" y1="30" x2="320" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3da"/><stop offset=".4" stop-color="#ffb46c"/><stop offset="1" stop-color="#a54b26"/></linearGradient>
+            <linearGradient id="cup" x1="80" y1="170" x2="175" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0d9"/><stop offset=".45" stop-color="#e9a96f"/><stop offset="1" stop-color="#9c4d34"/></linearGradient>
+            <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f536b"/><stop offset="1" stop-color="#101425"/></linearGradient>
+            <filter id="shadow"><feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#060817" flood-opacity=".6"/></filter>
+          </defs>
+          <g transform="rotate(-16 210 170)" filter="url(#shadow)">
+            <path d="M93 204V154C93 82 144 33 210 33S327 82 327 154v50" stroke="#231d2d" stroke-width="40" stroke-linecap="round"/>
+            <path d="M93 204V154C93 82 144 33 210 33S327 82 327 154v50" stroke="url(#band)" stroke-width="29" stroke-linecap="round"/>
+            <path d="M107 147C111 89 153 48 210 48s99 41 103 99" stroke="#ffe1b8" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+            <path d="M100 184v29m220-29v29" stroke="#cec1bd" stroke-width="12" stroke-linecap="round"/>
+            <rect x="73" y="177" width="90" height="135" rx="42" fill="url(#cup)" stroke="#eec89e" stroke-width="2"/>
+            <rect x="127" y="184" width="53" height="121" rx="26" fill="url(#pad)" stroke="#666075" stroke-width="2"/>
+            <path d="M91 212v58" stroke="#fff1da" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+            <rect x="257" y="177" width="90" height="135" rx="42" fill="url(#cup)" stroke="#eec89e" stroke-width="2"/>
+            <rect x="240" y="184" width="53" height="121" rx="26" fill="url(#pad)" stroke="#666075" stroke-width="2"/>
+            <path d="M329 212v58" stroke="#fff1da" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="111" cy="284" r="3" fill="#9ff8d5"/>
+          </g>
+        </svg>
+        <div class="feature-tag"><span class="feature-dot"></span><div><small>PRODUCTO DESTACADO</small><strong>Audífonos Bluetooth</strong></div><b>$39.90</b></div>
+      </div>
+    </section>
+    <div class="benefits"><div><b>01.</b><span>Explora por categoría</span></div><div><b>02.</b><span>Encuentra tu presupuesto</span></div><div><b>03.</b><span>Resultados al instante</span></div></div>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">EL CATÁLOGO / 01</p><h2 id="catalog-title">Explora la colección</h2></div><span id="contador" class="count" aria-live="polite"></span></div>
+      <div class="layout">
+        <aside id="filtros" class="filters" aria-label="Filtros de productos">
+          <div class="filter-title"><h3>Filtros</h3><button id="limpiar" class="link-button" type="button">Limpiar</button></div>
+          <div class="filter-group"><label for="busqueda">Buscar producto</label><input id="busqueda" type="search" placeholder="Ej. teclado"></div>
+          <div class="filter-group"><h4>Categorías</h4><div id="categorias" class="categories"></div></div>
+          <form id="form-precio" class="filter-group"><label for="precio-max">Precio máximo</label><div class="price-input"><span>$</span><input id="precio-max" type="number" min="0" step="0.01" placeholder="100.00"></div><button class="primary" type="submit">Aplicar precio</button><p id="precio-activo" class="hint" aria-live="polite">Sin límite de precio</p></form>
+          <div class="filter-group"><label for="orden">Ordenar por</label><select id="orden"><option value="original">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></div>
+          <p class="aside-note"><span>JS</span> Filtros dinámicos, sin recargar la página.</p>
+        </aside>
+        <div class="results"><div class="results-bar"><span>COLECCIÓN / TECNOLOGÍA</span><span>Precios en USD</span></div><div id="productos" class="products"></div><div id="vacio" class="empty" hidden><span aria-hidden="true">⌕</span><h3>No encontramos productos</h3><p>Prueba otra categoría, otro nombre o un precio diferente.</p><button id="limpiar-vacio" class="primary" type="button">Restablecer filtros</button></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>TechCatalog. · Diseñado para explorar</span><span>Actividad 03 · HTML / CSS / JavaScript · Precios ficticios</span></footer>
+</body>
+</html>
